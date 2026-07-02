@@ -1,4 +1,5 @@
 import allure
+import urls
 from pages.base_page import BasePage
 from locators.order_page_locators import OrderPageLocators
 from selenium.webdriver.common.by import By
@@ -8,7 +9,7 @@ class OrderPage(BasePage):
     def __init__(self, driver):
         super().__init__(driver)
         # Сохраняем URL страницы заказа, чтобы потом проверить его в тесте
-        self.order_url = "https://qa-scooter.education-services.ru/order"
+        self.order_url = urls.ORDER_URL
 
     # Заполнение первой формы ("Для кого самокат") 
     @allure.step("Заполнить форму 'Для кого самокат' данными: имя={name}, фамилия={lastname}, адрес={address}, метро={metro_station}, телефон={phone}")
@@ -75,3 +76,9 @@ class OrderPage(BasePage):
     @allure.step("Кликнуть по логотипу 'Яндекс'")
     def click_yandex_logo(self):
         self.find_element_with_wait(OrderPageLocators.YANDEX_LOGO).click()
+
+    # Метод появления нужного текста в URL новой страницы
+    @allure.step("Проверить, что в URL новой вкладки содержится: {expected_part}")
+    def check_url_contains(self, expected_part, timeout=10):
+        from selenium.webdriver.support.wait import WebDriverWait
+        return WebDriverWait(self.driver, timeout).until(lambda d: expected_part in d.current_url)

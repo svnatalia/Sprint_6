@@ -47,7 +47,7 @@ class TestOrder:
             main_page.click_bottom_order_button()
             
         # Проверяем, что успешно перешли на URL заказа
-        assert driver.current_url == order_page.order_url, "Переход на страницу заказа не произошел!"
+        assert order_page.get_current_url() == order_page.order_url, "Переход на страницу заказа не произошел!"
             
         # Заполняем первую форму ("Для кого самокат")
         order_page.fill_first_form(
@@ -80,7 +80,7 @@ class TestOrder:
         order_page.click_scooter_logo()
         
         # Проверяем, что URL снова стал главной страницей
-        assert driver.current_url == main_page.base_url
+        assert order_page.get_current_url() == main_page.base_url
 
     @allure.title("Проверка редиректа логотипа 'Яндекс' на ya.ru")
     @allure.description("Тест проверяет, что при клике на логотип 'Яндекс' в новой вкладке открывается главная страница Яндекса.")
@@ -98,8 +98,7 @@ class TestOrder:
         WebDriverWait(driver, 5).until(lambda d: len(d.window_handles) > 1)
         
         # Переключаемся на вкладку с индексом 1 (новая вкладка)
-        driver.switch_to.window(driver.window_handles[1])
+        order_page.switch_to_new_window()
         
         # Ждем, пока в URL появится dzen.ru
-        WebDriverWait(driver, 10).until(lambda d: "ya.ru" in d.current_url)
-        assert "ya.ru" in driver.current_url
+        assert order_page.check_url_contains("ya.ru"), "В URL новой вкладки не нашлось 'ya.ru'!"
