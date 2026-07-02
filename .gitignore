@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+.pytest_cache/
+.env
+geckodriver.log
+allure-results/
+chromedriver.log
