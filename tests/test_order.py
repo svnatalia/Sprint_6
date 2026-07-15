@@ -93,10 +93,7 @@ class TestOrder:
         
         # Кликаем по логотипу Яндекса
         order_page.click_yandex_logo()
-        
-        # Ждем открытия новой вкладки 
-        WebDriverWait(driver, 5).until(lambda d: len(d.window_handles) > 1)
-        
+
         # Переключаемся на вкладку с индексом 1 (новая вкладка)
         order_page.switch_to_new_window()
         
